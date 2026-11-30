@@ -40,14 +40,14 @@ Notes/Published
 A line starting with `!` excludes a folder and wins over any include. Write each
 rule on its own line; inline comments are not supported.
 
-The sync copies Markdown, supported media, and validated Obsidian canvases from
-included folders. Referenced supported media can also be copied from outside
+The sync copies Markdown, supported media, validated Obsidian canvases, and
+Obsidian bases from included folders. Referenced supported media can also be copied from outside
 those folders, such as a shared attachment directory. Explicit exclusions still
 apply. Review screenshots, canvas text, attachments, and embedded metadata before
 publishing them. File extensions alone do not establish privacy or redistribution
 rights.
 
-PDF, EPUB, Office, archive, and base files are blocked. CI checks `content/` and
+PDF, EPUB, Office, and archive files are blocked. CI checks `content/` and
 `public/` for blocked files and symlinks. These gates do not certify that allowed
 text or images are safe to publish. Broken-link notices do not redact private
 note titles or link targets.

@@ -10,9 +10,9 @@ Two modes, one code path:
             blobs that are actually referenced
 
 Copyright safety: only extensions in ASSET_ALLOW are ever copied out of the
-vault. Documents (pdf/epub/docx/...) and bases are never written to content/;
-every reference to one is reported instead. Obsidian canvases are published from
-allowlisted folders.
+vault. Documents (pdf/epub/docx/...) are never written to content/; every
+reference to one is reported instead. Obsidian canvases and bases are published
+from allowlisted folders.
 
 Reports contain counts only by default. Use --verbose only for trusted local logs.
 Set --vault or VAULT_PATH explicitly; there is no machine-specific default.
@@ -60,6 +60,7 @@ ASSET_ALLOW = {
     ".mp3",
     ".wav",
     ".canvas",
+    ".base",
 }
 # copyrighted / document formats: never published
 BLOCKED_EXT = {
@@ -84,9 +85,7 @@ BLOCKED_EXT = {
     ".tar",
     ".gz",
 }
-# Obsidian canvases are supported by Quartz; bases remain unpublished.
-SKIP_EXT = {".base"}
-FILE_EXT = ASSET_ALLOW | BLOCKED_EXT | SKIP_EXT | {NOTE_EXT}
+FILE_EXT = ASSET_ALLOW | BLOCKED_EXT | {NOTE_EXT}
 
 WIKILINK_RE = re.compile(r"!?\[\[([^\]\n]+?)\]\]")
 MD_LINK_RE = re.compile(
@@ -252,7 +251,7 @@ class Report:
         self.assets = 0
         self.asset_bytes = 0
         self.blocked: dict[str, set[str]] = defaultdict(set)
-        self.skipped: dict[str, set[str]] = defaultdict(set)
+        self.unsupported: dict[str, set[str]] = defaultdict(set)
         self.outside: dict[str, set[str]] = defaultdict(set)
         self.unresolved: dict[str, set[str]] = defaultdict(set)
 
@@ -682,8 +681,6 @@ def sync_main() -> int:
                     report.asset_bytes += (CONTENT / rel).stat().st_size
             elif ext in BLOCKED_EXT:
                 report.add(report.blocked, rel, "(stored in publish set)")
-            elif ext in SKIP_EXT:
-                report.add(report.skipped, rel, "(stored in publish set)")
             # anything else: allowlist means "not copied"
 
     # 2. resolve every reference inside the copied notes
@@ -713,8 +710,6 @@ def sync_main() -> int:
             next_ext = ext_of(target)
             if next_ext in BLOCKED_EXT:
                 report.add(report.blocked, target, rel)
-            elif next_ext in SKIP_EXT:
-                report.add(report.skipped, target, rel)
             elif next_ext in ASSET_ALLOW:
                 if any(under(target, e) for e in excludes):
                     report.add(report.outside, target, rel)
@@ -732,7 +727,7 @@ def sync_main() -> int:
                         note_files.append(target)
                         report.notes += 1
             else:
-                report.add(report.skipped, target, rel)
+                report.add(report.unsupported, target, rel)
 
     # 3. site home page
     if HOME_PAGE.is_file():
@@ -776,8 +771,8 @@ def print_report(
     for ref, by in sorted(r.blocked.items()) if detailed else []:
         who = ", ".join(sorted(by)[:3])
         print(f"    ! {ref}  (referenced by: {who})")
-    print(f"  skipped bases:     {len(r.skipped)}")
-    for ref, by in sorted(r.skipped.items()) if detailed else []:
+    print(f"  unsupported refs:  {len(r.unsupported)}")
+    for ref, by in sorted(r.unsupported.items()) if detailed else []:
         print(f"    - {ref}  (referenced by: {', '.join(sorted(by)[:3])})")
     print(f"  links outside publish set: {len(r.outside)}")
     for ref, by in sorted(r.outside.items())[:15] if detailed else []:

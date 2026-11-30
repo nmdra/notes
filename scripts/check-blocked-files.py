@@ -8,7 +8,7 @@ import runpy
 from pathlib import Path
 
 POLICY = runpy.run_path(str(Path(__file__).with_name("sync-content.py")))
-BLOCKED_SUFFIXES = POLICY["BLOCKED_EXT"] | POLICY["SKIP_EXT"]
+BLOCKED_SUFFIXES = POLICY["BLOCKED_EXT"]
 
 
 def blocked_files(directory: Path) -> list[Path]:
