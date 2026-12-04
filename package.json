@@ -63,7 +63,7 @@
     "@quartz-community/favicon": "^1.0.0",
     "@quartz-community/folder-page": "^1.0.0",
     "@quartz-community/footer": "^1.0.0",
-    "@quartz-community/github-flavored-markdown": "^1.0.0",
+    "@quartz-community/github-flavored-markdown": "^2.2.2",
     "@quartz-community/graph": "^1.0.0",
     "@quartz-community/hard-line-breaks": "^1.0.0",
     "@quartz-community/latex": "^1.0.0",
