@@ -185,10 +185,10 @@ test("OFM retains callouts, links, embeds and diagram block references", async (
   assert.deepEqual(sourceChildren(elements({ type: "root", children: [figures[1]] }, "pre")[0]), [
     { type: "text", value: source },
   ])
-  assert.equal(figures[1].properties.id, "diagram-block")
-  assert.ok(elements(tree, "blockquote").some((n) => n.properties.dataCallout === "note"))
+  assert.equal(figures[1].properties.id, "^diagram-block")
+  assert.ok(elements(tree, "div").some((n) => n.properties.dataCallout === "note"))
   assert.ok(elements(tree, "a").some((n) => n.properties.href === "Target%20Note"))
-  const embeds = elements(tree, "blockquote").filter((n) =>
+  const embeds = elements(tree, "div").filter((n) =>
     n.properties.className?.includes("transclude"),
   )
   assert.equal(embeds.length, 3)
