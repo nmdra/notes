@@ -1,6 +1,6 @@
 {
   "name": "@jackyzha0/quartz",
-  "description": "\ud83c\udf31 publish your digital garden and notes as a website",
+  "description": "🌱 publish your digital garden and notes as a website",
   "private": true,
   "version": "5.4.2",
   "type": "module",
@@ -108,7 +108,7 @@
     "remark-rehype": "^11.1.2",
     "rfdc": "^1.4.1",
     "semver": "^7.7.3",
-    "serve-handler": "^6.1.6",
+    "serve-handler": "^6.1.8",
     "sharp": "^0.35.4",
     "source-map-support": "^0.5.21",
     "to-vfile": "^8.0.0",
