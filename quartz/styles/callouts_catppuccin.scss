@@ -1,7 +1,9 @@
 @mixin callout-colors($color-rgb-var) {
+  // The tokens are space-separated triplets ("137 180 250"), so alpha needs slash syntax.
+  // rgba(var(--x), a) would expand to rgba(137 180 250, a) and be dropped as an invalid color.
   --color: rgb(var(#{$color-rgb-var}));
-  --border: rgba(var(#{$color-rgb-var}), 0.25);
-  --bg: rgba(var(#{$color-rgb-var}), 0.1);
+  --border: rgb(var(#{$color-rgb-var}) / 0.25);
+  --bg: rgb(var(#{$color-rgb-var}) / 0.1);
 }
 
 .callout {
