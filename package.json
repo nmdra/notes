@@ -1,6 +1,6 @@
 {
   "name": "@jackyzha0/quartz",
-  "description": "🌱 publish your digital garden and notes as a website",
+  "description": "\ud83c\udf31 publish your digital garden and notes as a website",
   "private": true,
   "version": "5.4.2",
   "type": "module",
@@ -63,7 +63,6 @@
     "@quartz-community/footer": "^1.1.2",
     "@quartz-community/github-flavored-markdown": "^2.2.2",
     "@quartz-community/graph": "^1.0.10",
-    "@quartz-community/hard-line-breaks": "^1.1.0",
     "@quartz-community/latex": "^1.1.3",
     "@quartz-community/note-properties": "^1.2.4",
     "@quartz-community/obsidian-flavored-markdown": "^2.5.4",
