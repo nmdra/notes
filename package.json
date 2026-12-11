@@ -59,7 +59,7 @@
     "@quartz-community/explicit-publish": "^1.2.0",
     "@quartz-community/explorer": "^1.2.5",
     "@quartz-community/favicon": "^1.0.1",
-    "@quartz-community/folder-page": "^1.1.5",
+    "@quartz-community/folder-page": "^1.1.6",
     "@quartz-community/footer": "^1.1.2",
     "@quartz-community/github-flavored-markdown": "^2.2.2",
     "@quartz-community/graph": "^1.0.10",
