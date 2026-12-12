@@ -62,7 +62,7 @@
     "@quartz-community/folder-page": "^1.1.6",
     "@quartz-community/footer": "^1.1.2",
     "@quartz-community/github-flavored-markdown": "^2.2.2",
-    "@quartz-community/graph": "^1.0.10",
+    "@quartz-community/graph": "^1.0.11",
     "@quartz-community/latex": "^1.1.3",
     "@quartz-community/note-properties": "^1.2.4",
     "@quartz-community/obsidian-flavored-markdown": "^2.5.4",
