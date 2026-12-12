@@ -92,7 +92,7 @@
     "hast-util-to-jsx-runtime": "^2.3.6",
     "is-absolute-url": "^5.0.0",
     "isomorphic-git": "^1.45.3",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.5.1",
     "lightningcss": "^1.31.1",
     "medium-zoom": "1.1.2",
     "micromorph": "^0.4.5",
