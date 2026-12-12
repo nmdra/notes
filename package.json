@@ -99,7 +99,7 @@
     "minimatch": "^11.0.5",
     "pele": "1.13.0",
     "preact": "^10.28.2",
-    "preact-render-to-string": "^6.6.5",
+    "preact-render-to-string": "^6.8.3",
     "pretty-bytes": "^7.1.0",
     "pretty-time": "^1.1.0",
     "remark-frontmatter": "^5.0.0",
