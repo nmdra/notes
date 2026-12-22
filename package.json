@@ -83,7 +83,7 @@
     "@quartz-themes/core": "^3.3.0",
     "ansi-truncate": "^1.4.0",
     "async-mutex": "^0.5.0",
-    "chokidar": "^6.0.0",
+    "chokidar": "^6.0.1",
     "esbuild-sass-plugin": "^3.6.0",
     "globby": "^17.0.0",
     "gray-matter": "^4.0.3",
