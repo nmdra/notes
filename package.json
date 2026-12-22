@@ -87,7 +87,7 @@
     "esbuild-sass-plugin": "^3.6.0",
     "globby": "^17.0.0",
     "gray-matter": "^4.0.3",
-    "hast-util-from-html": "^2.0.0",
+    "hast-util-from-html": "^2.1.0",
     "hast-util-to-html": "^9.0.7",
     "hast-util-to-jsx-runtime": "^2.3.6",
     "is-absolute-url": "^5.0.0",
