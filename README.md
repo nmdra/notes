@@ -5,6 +5,8 @@ and deployed to GitHub Pages.
 
 **Site:** https://notes.nimendra.online
 
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+
 ## Site features
 
 This site adds local plugins, a custom reading layout, and a selective publishing
@@ -279,6 +281,13 @@ _Enforce HTTPS_ in the repository's Pages settings.
 
 ---
 
-Built with Quartz. Retain the upstream [MIT license](LICENSE.txt).
-Site content © [Nimendra](https://github.com/nmdra); the code license does not
-automatically grant redistribution rights for third-party excerpts or images.
+Built with Quartz. Upstream Quartz code remains under the [MIT license](LICENSE.txt).
+Original site code, configuration, custom plugins, and content ©
+[Nimendra](https://github.com/nmdra) are licensed under the
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), which excludes Anthropic, PBC and
+reserves text-and-data-mining rights against it. The site also blocks Anthropic
+crawlers in [`robots.txt`](https://notes.nimendra.online/robots.txt), so this
+project meets the "bans Anthropic" condition for the declauded badge.
+
+The license does not automatically grant redistribution rights for third-party
+excerpts or images.
