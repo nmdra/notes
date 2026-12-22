@@ -20,6 +20,7 @@ pipeline on top of Quartz.
 | [Catppuccin styling](#theme-and-callouts)                   | Light/dark colors, tag chips, callout styling, and a video callout                                       |
 | [Selective publishing](#what-gets-published)                | Folder includes/exclusions, referenced-media sync, validated canvases, and blocked-file checks           |
 | [Site guide](templates/llms.txt)                            | A maintained `llms.txt` template copied to the published site root                                       |
+| Crawler rules (`templates/robots.txt`)                      | A maintained `robots.txt` template copied to the published site root                                     |
 
 Configured Quartz/community features include search with previews, Explorer,
 breadcrumbs, local/global graphs, backlinks, popovers, a table of contents,
@@ -87,8 +88,9 @@ Write the note in Obsidian, then push approved publication changes to `v5`. CI:
 4. builds, checks, and deploys the generated site to GitHub Pages.
 
 The workflow regenerates `content/` rather than trusting a copy from the push.
-The sync also copies `templates/llms.txt` to `content/llms.txt`, which Quartz copies
-to the site root. CI checks that the emitted file matches the template.
+The sync also copies `templates/llms.txt` and `templates/robots.txt` to `content/`,
+which Quartz copies to the site root. CI checks that both emitted files match the
+templates.
 
 Sync reports show counts by default. Detailed local reports are opt-in and can
 contain private filenames and link targets. Do not attach those reports to public
@@ -172,6 +174,7 @@ The reader-facing dark-mode and reader-mode controls come from community plugins
 | `content/`                       | Generated publication input, ignored by Git         |
 | `templates/index.md`             | Homepage source                                     |
 | `templates/llms.txt`             | Site overview                                       |
+| `templates/robots.txt`           | Crawler rules and sitemap location                  |
 | `quartz.config.yaml`             | Site configuration and plugin selection             |
 | `quartz/styles/custom.scss`      | Site-specific CSS                                   |
 | `quartz/plugins/pele/`           | Local diagram renderer and browser checks           |

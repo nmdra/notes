@@ -42,6 +42,7 @@ PUBLISH_LIST = ROOT / "publish.list"
 CONTENT = ROOT / "content"
 HOME_PAGE = ROOT / "templates" / "index.md"
 LLMS_TXT = ROOT / "templates" / "llms.txt"
+ROBOTS_TXT = ROOT / "templates" / "robots.txt"
 
 NOTE_EXT = ".md"
 # allowlist: nothing outside this set ever leaves the vault
@@ -740,6 +741,10 @@ def sync_main() -> int:
         print(f"error: {LLMS_TXT} missing, no llms.txt to publish", file=sys.stderr)
         return 1
     shutil.copyfile(LLMS_TXT, CONTENT / "llms.txt")
+    if not ROBOTS_TXT.is_file():
+        print(f"error: {ROBOTS_TXT} missing, no robots.txt to publish", file=sys.stderr)
+        return 1
+    shutil.copyfile(ROBOTS_TXT, CONTENT / "robots.txt")
 
     if not args.quiet:
         print_report(report, includes, excludes, vault, detailed=args.verbose)

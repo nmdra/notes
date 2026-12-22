@@ -41,6 +41,9 @@ class SyncContentDatesTest(unittest.TestCase):
         self.llms_txt = self.root / "llms.txt"
         self.llms_txt.write_text("# Test site\n", encoding="utf-8")
         setattr(SYNC, "LLMS_TXT", self.llms_txt)
+        self.robots_txt = self.root / "robots.txt"
+        self.robots_txt.write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+        setattr(SYNC, "ROBOTS_TXT", self.robots_txt)
         setattr(SYNC, "CONTENT", self.content)
         setattr(SYNC, "PUBLISH_LIST", self.publish_list)
         setattr(SYNC, "HOME_PAGE", self.homepage)
@@ -74,6 +77,14 @@ class SyncContentDatesTest(unittest.TestCase):
             self.llms_txt.read_text(encoding="utf-8"),
         )
 
+    def test_sync_copies_robots_txt_to_content_root(self):
+        self._sync()
+
+        self.assertEqual(
+            (self.content / "robots.txt").read_text(encoding="utf-8"),
+            self.robots_txt.read_text(encoding="utf-8"),
+        )
+
     def test_sync_copies_canvas_files_from_published_folders(self):
         canvas = self.vault / "Notes" / "Architecture.canvas"
         canvas.write_text('{"nodes": [], "edges": []}\n', encoding="utf-8")
@@ -100,6 +111,12 @@ class SyncContentDatesTest(unittest.TestCase):
 
     def test_sync_fails_when_llms_txt_is_missing(self):
         self.llms_txt.unlink()
+        args = ["sync-content.py", "--vault", str(self.vault), "--quiet"]
+        with patch.object(sys, "argv", args):
+            self.assertEqual(getattr(SYNC, "main")(), 1)
+
+    def test_sync_fails_when_robots_txt_is_missing(self):
+        self.robots_txt.unlink()
         args = ["sync-content.py", "--vault", str(self.vault), "--quiet"]
         with patch.object(sys, "argv", args):
             self.assertEqual(getattr(SYNC, "main")(), 1)

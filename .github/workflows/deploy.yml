@@ -125,6 +125,12 @@ jobs:
             exit 1
           fi
 
+          if [ ! -s public/robots.txt ] || \
+            ! cmp -s templates/robots.txt public/robots.txt; then
+            echo "::error::Root robots.txt is missing or differs from template"
+            exit 1
+          fi
+
           echo "Build validated: $public_files generated files"
 
       # Local plugins load silently-but-fully when their .quartz symlinks are
