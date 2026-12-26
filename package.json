@@ -69,7 +69,7 @@
     "@quartz-community/og-image": "^1.4.1",
     "@quartz-community/ox-hugo": "^1.0.4",
     "@quartz-community/page-title": "^1.0.2",
-    "@quartz-community/reader-mode": "^1.0.3",
+    "@quartz-community/reader-mode": "^1.1.0",
     "@quartz-community/recent-notes": "^1.0.3",
     "@quartz-community/roam": "^1.1.0",
     "@quartz-community/search": "^1.1.6",
