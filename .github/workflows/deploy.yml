@@ -48,11 +48,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ vars.VAULT_REPOSITORY }}
-          token: ${{ secrets.REPO_KEY }}
+          # Read-only deploy key scoped to the private vault repository.
+          ssh-key: ${{ secrets.REPO_KEY }}
           path: vault
           # Use vault history to recover each note's last commit date.
           fetch-depth: 0
-          # Never leave the private token in .git/config.
+          # Never leave the private key in .git/config.
           persist-credentials: false
 
       # content/ is written here, not trusted from the push: sync-content.py

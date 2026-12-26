@@ -65,14 +65,15 @@ See the [public-release plan](.agents/plans/public-release.md).
 
 Set these in the repository's Actions settings before the next deployment:
 
-| Setting                     | Purpose                                            |
-| --------------------------- | -------------------------------------------------- |
-| Variable `VAULT_REPOSITORY` | Source vault repository in `owner/repository` form |
-| Secret `REPO_KEY`           | Read-only access limited to that source repository |
+| Setting                     | Purpose                                                |
+| --------------------------- | ------------------------------------------------------ |
+| Variable `VAULT_REPOSITORY` | Source vault repository in `owner/repository` form     |
+| Secret `REPO_KEY`           | Read-only deploy key limited to that source repository |
 
 The repository variable removes a hardcoded private repository identity from
 source. It is **not a secret**: checkout actions can show it in public logs.
-Review the token's scope and expiry in GitHub settings without printing its value.
+Review the deploy key in the source repository's settings without printing its
+private value.
 
 Only trusted publication code may run with access to the private vault. Protect
 `v5` and require review for workflow, script, dependency, and plugin changes. Do
