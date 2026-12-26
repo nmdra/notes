@@ -52,7 +52,7 @@
     "@quartz-community/comments": "^1.1.0",
     "@quartz-community/content-meta": "^1.0.2",
     "@quartz-community/content-page": "^1.0.3",
-    "@quartz-community/created-modified-date": "^1.0.5",
+    "@quartz-community/created-modified-date": "^1.0.6",
     "@quartz-community/darkmode": "^1.1.0",
     "@quartz-community/description": "^1.0.4",
     "@quartz-community/encrypted-pages": "^1.3.2",
