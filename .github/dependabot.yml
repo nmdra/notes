@@ -1,4 +1,3 @@
-
 version: 2
 
 updates:
@@ -7,7 +6,57 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 20
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "npm"
+    # Quartz plugins declare these as peer dependencies; major bumps can pass
+    # `npm ci` while breaking plugins at runtime. Upgrade them deliberately
+    # together with the plugin ecosystem.
+    ignore:
+      - dependency-name: "preact"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vfile"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "unified"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Quartz packages are released together, so keep them in one PR.
+      quartz-ecosystem:
+        applies-to: "version-updates"
+        patterns:
+          - "@quartz-community/*"
+          - "@quartz-themes/*"
+      # Isolated because a compiler major needs its own tsconfig migration.
+      typescript:
+        applies-to: "version-updates"
+        patterns:
+          - "typescript"
+      # Group routine third-party updates separately from risky majors.
+      npm-minor-patch:
+        applies-to: "version-updates"
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "@quartz-community/*"
+          - "@quartz-themes/*"
+          - "typescript"
+        update-types:
+          - "minor"
+          - "patch"
+      npm-major:
+        applies-to: "version-updates"
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "@quartz-community/*"
+          - "@quartz-themes/*"
+          - "typescript"
+        update-types:
+          - "major"
 
   # Update GitHub Actions dependencies
   - package-ecosystem: "github-actions"
@@ -15,3 +64,14 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    groups:
+      github-actions:
+        applies-to: "version-updates"
+        patterns:
+          - "*"
