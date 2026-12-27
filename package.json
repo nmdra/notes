@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.8.0",
-    "@floating-ui/dom": "^1.7.4",
+    "@floating-ui/dom": "^1.8.1",
     "@myriaddreamin/rehype-typst": "^0.7.0",
     "@napi-rs/simple-git": "1.2.0",
     "@quartz-community/alias-redirects": "^1.0.7",
@@ -96,7 +96,7 @@
     "lightningcss": "^1.31.1",
     "medium-zoom": "1.1.2",
     "micromorph": "^0.4.5",
-    "minimatch": "^11.0.21",
+    "minimatch": "^11.0.22",
     "pele": "1.13.0",
     "preact": "^11.3.0",
     "preact-render-to-string": "^6.8.4",
